@@ -2358,10 +2358,11 @@ class AllianceMemberOperations(commands.Cog):
         member = await look_up_new_member(self.bot, fid, alliance_id, csv_name, parse_furnace_level(csv_level))
         if not kid_ok:
             return member, STATE_CHECK_UNAVAILABLE
+        csv_state = (profile or _NO_PROFILE)[2]
         if locked_kid is not None and not member.verified:
-            return member, state_lock_reason(locked_kid, member.kid)
+                csv_state = (profile or _NO_PROFILE)[2]
+            return member, state_lock_reason(locked_kid, csv_state or member.kid)    
         return member, None
-
     async def _process_add_user(self, message: Optional[discord.Message], alliance_id: str, alliance_name: str,
                                 ids: str, invoker_id: Optional[int], invoker_name: str,
                                 process_id: Optional[int] = None,
