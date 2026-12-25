@@ -2531,8 +2531,8 @@ class AllianceMemberOperations(commands.Cog):
 
                     # State comes from the add-path check above so locks still apply;
                     # CSV state only updates existing members.
-                    *_, csv_power, csv_combat_power = profile or _NO_PROFILE
-                    nickname, kid = member.nickname, member.kid
+                    csv_name, csv_level, csv_state, csv_power, csv_combat_power = profile or _NO_PROFILE
+                    nickname, kid = member.nickname, csv_state or member.kid
                     power = member.power or parse_power(csv_power)
                     combat_power = parse_power(csv_combat_power)
                     try:  # Pre-filtered, so this ID should not already exist.
