@@ -2360,7 +2360,6 @@ class AllianceMemberOperations(commands.Cog):
             return member, STATE_CHECK_UNAVAILABLE
         csv_state = (profile or _NO_PROFILE)[2]
         if locked_kid is not None and not member.verified:
-                csv_state = (profile or _NO_PROFILE)[2]
             return member, state_lock_reason(locked_kid, csv_state or member.kid)    
         return member, None
     async def _process_add_user(self, message: Optional[discord.Message], alliance_id: str, alliance_name: str,
