@@ -1348,7 +1348,7 @@ class PaginatedChannelView(discord.ui.View):
             channel_label = f"#{channel.name}"[:100]
             # Determine description based on channel name length
             if len(f"#{channel.name}") > 40:
-                option_description = f"Channel ID: {channel.id}"
+                option_description = f"チャンネルID: {channel.id}"
             else:
                 option_description = None
 
@@ -1360,7 +1360,7 @@ class PaginatedChannelView(discord.ui.View):
             ))
         
         select = discord.ui.Select(
-            placeholder=f"Select channel ({self.current_page + 1}/{self.total_pages})",
+            placeholder=f"チャンネルを選択 ({self.current_page + 1}/{self.total_pages})",
             options=channel_options
         )
         select.callback = self.original_callback
@@ -1393,9 +1393,9 @@ class PaginatedChannelView(discord.ui.View):
         
         embed = interaction.message.embeds[0]
         embed.description = (
-            f"**Page:** {self.current_page + 1}/{self.total_pages}\n"
-            f"**Total Channels:** {len(self.channels)}\n\n"
-            "Please select a channel from the menu below."
+            f"**ページ:** {self.current_page + 1}/{self.total_pages}\n"
+            f"**チャンネル数:** {len(self.channels)}\n\n"
+            "下のメニューからチャンネルを選択してください"
         )
         
         await interaction.response.edit_message(embed=embed, view=self)
@@ -1406,9 +1406,9 @@ class PaginatedChannelView(discord.ui.View):
         
         embed = interaction.message.embeds[0]
         embed.description = (
-            f"**Page:** {self.current_page + 1}/{self.total_pages}\n"
-            f"**Total Channels:** {len(self.channels)}\n\n"
-            "Please select a channel from the menu below."
+            f"**ページ:** {self.current_page + 1}/{self.total_pages}\n"
+            f"**チャンネル数:** {len(self.channels)}\n\n"
+            "下のメニューからチャンネルを選択してください"
         )
         
         await interaction.response.edit_message(embed=embed, view=self)
