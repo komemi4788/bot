@@ -670,7 +670,7 @@ class ClearCacheConfirmView(discord.ui.View):
         super().__init__(timeout=confirm_timeout())
         self.parent_cog = parent_cog
 
-    @discord.ui.button(label="Confirm Clear", style=discord.ButtonStyle.danger, emoji=f"{theme.verifiedIcon}")
+    @discord.ui.button(label="削除を確定", style=discord.ButtonStyle.danger, emoji=f"{theme.verifiedIcon}")
     async def confirm_clear(self, interaction: discord.Interaction, button: discord.ui.Button):
         try: # Clear the user_giftcodes table
             self.parent_cog.cursor.execute("DELETE FROM user_giftcodes")
@@ -678,8 +678,8 @@ class ClearCacheConfirmView(discord.ui.View):
             self.parent_cog.conn.commit()
 
             success_embed = discord.Embed(
-                title=f"{theme.verifiedIcon} Redemption Cache Cleared",
-                description=f"Successfully deleted {deleted_count:,} redemption records.\n\nUsers can now attempt to redeem gift codes again.",
+                title=f"{theme.verifiedIcon} 交換履歴を削除しました",
+                description=f"交換履歴を{deleted_count:,}件削除しました。\n\nメンバーは再度ギフトコードを交換できるようになりました。",
                 color=theme.emColor3
             )
 
@@ -690,17 +690,17 @@ class ClearCacheConfirmView(discord.ui.View):
         except Exception as e:
             self.parent_cog.logger.exception(f"Error clearing redemption cache: {e}")
             error_embed = discord.Embed(
-                title=f"{theme.deniedIcon} Error",
-                description=f"Failed to clear redemption cache: {str(e)}",
+                title=f"{theme.deniedIcon} エラー",
+                description=f"交換履歴の削除に失敗しました: {str(e)}",
                 color=theme.emColor2
             )
             await safe_edit_message(interaction, embed=error_embed, view=None)
 
-    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary, emoji=f"{theme.deniedIcon}")
+    @discord.ui.button(label="キャンセル", style=discord.ButtonStyle.secondary, emoji=f"{theme.deniedIcon}")
     async def cancel_clear(self, interaction: discord.Interaction, button: discord.ui.Button):
         cancel_embed = discord.Embed(
-            title=f"{theme.deniedIcon} Operation Cancelled",
-            description="Redemption cache was not cleared.",
+            title=f"{theme.deniedIcon} 操作をキャンセルしました",
+            description="交換履歴は削除されていません",
             color=theme.emColor1
         )
         await interaction.response.edit_message(embed=cancel_embed, view=None)
