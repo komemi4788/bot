@@ -16,8 +16,8 @@ logger = logging.getLogger('alliance')
 
 # Fail-closed denial when the gate can't read the lock (DB busy).
 STATE_CHECK_UNAVAILABLE = (
-    "Could not verify the alliance's state lock right now (database busy). "
-    "Please try again in a moment."
+    "同盟の王国制限を確認できませんでした（データベースが混雑しています）。"
+    "少し時間をおいて、もう一度お試しください。"
 )
 
 
@@ -56,7 +56,7 @@ def state_lock_reason(alliance_kid, player_kid) -> "str | None":
             return None
     except (TypeError, ValueError):
         pass
-    return f"This alliance only accepts members from State #{alliance_kid}."
+    return f"この同盟に加入できるのは王国番号 {alliance_kid} のメンバーのみです。"
 
 
 def check_alliance_state(alliance_id: int, player_kid) -> "str | None":
@@ -149,8 +149,8 @@ class Alliance(commands.Cog):
 
                     if not alliance_ids:
                         embed = discord.Embed(
-                            title="Existing Alliances",
-                            description="No alliances found for your permissions.",
+                            title="登録済み同盟",
+                            description="あなたが管理できる同盟は見つかりませんでした。",
                             color=theme.emColor1
                         )
                         await interaction.response.send_message(embed=embed, ephemeral=True)
@@ -179,10 +179,10 @@ class Alliance(commands.Cog):
                 alliance_list += f"{theme.allianceIcon} **{alliance_id}: {name}**\n{theme.userIcon} Members: {member_count}\n\n"
 
             if not alliance_list:
-                alliance_list = "No alliances found."
+                alliance_list = "同盟が見つかりませんでした。"
 
             embed = discord.Embed(
-                title="Existing Alliances",
+                title="登録済み同盟",
                 description=alliance_list,
                 color=theme.emColor1
             )
@@ -190,19 +190,19 @@ class Alliance(commands.Cog):
 
         except Exception as e:
             await interaction.response.send_message(
-                "An error occurred while fetching alliances.", 
+                "同盟情報の取得中にエラーが発生しました。", 
                 ephemeral=True
             )
 
-    @app_commands.command(name="settings", description="Open settings menu.")
+    @app_commands.command(name="settings", description="設定メニューを開きます。")
     async def settings(self, interaction: discord.Interaction):
         try:
             if interaction.guild is not None: # Check bot permissions only if in a guild
                 perm_check = interaction.guild.me
                 if perm_check is None or not perm_check.guild_permissions.administrator:
                     await interaction.response.send_message(
-                        f"Beeb boop {theme.robotIcon} I need **Administrator** permissions to function. "
-                        "Go to server settings --> Roles --> find my role --> scroll down and turn on Administrator", 
+                        f"Beeb boop {theme.robotIcon} 正常に動作するには**管理者権限**が必要です。 "
+                        "サーバー設定 → ロール → Botのロールを選択 → 管理者を有効にしてください。", 
                         ephemeral=True
                     )
                     return
@@ -226,9 +226,9 @@ class Alliance(commands.Cog):
                 first_use_embed = discord.Embed(
                     title=f"{theme.newIcon} First Time Setup",
                     description=(
-                        "This command has been used for the first time and no administrators were found.\n\n"
-                        f"**{interaction.user.name}** has been added as the Global Administrator.\n\n"
-                        "You can now access all administrative functions."
+                        "このコマンドは初めて使用されました。管理者が登録されていません。\n\n"
+                        f"**{interaction.user.name}** を全体管理者に登録しました。\n\n"
+                        "これですべての管理機能を利用できます。"
                     ),
                     color=theme.emColor3
                 )
@@ -243,7 +243,7 @@ class Alliance(commands.Cog):
 
             if admin is None:
                 await interaction.response.send_message(
-                    "You do not have permission to access this menu.",
+                    "このメニューを利用する権限がありません。",
                     ephemeral=True
                 )
                 return
@@ -267,7 +267,7 @@ class Alliance(commands.Cog):
             if not any(error_code in str(e) for error_code in ["10062", "40060"]):
                 logger.error(f"Settings command error: {e}")
                 print(f"Settings command error: {e}")
-            error_message = "An error occurred while processing your request."
+            error_message = "リクエストの処理中にエラーが発生しました。"
             if not interaction.response.is_done():
                 await interaction.response.send_message(error_message, ephemeral=True)
             else:
@@ -287,17 +287,17 @@ class Alliance(commands.Cog):
             embed = discord.Embed(
                 title=f"{theme.allianceIcon} Alliance Operations",
                 description=(
-                    f"Please select an operation:\n\n"
-                    f"**Available Operations**\n"
+                    f"実行する操作を選択してください:\n\n"
+                    f"**操作一覧**\n"
                     f"{theme.upperDivider}\n"
                     f"{theme.addIcon} **Add Alliance**\n"
-                    f"└ Create a new alliance\n\n"
+                    f"└ 新しい同盟を作成します\n\n"
                     f"{theme.editListIcon} **Edit Alliance**\n"
-                    f"└ Modify existing alliance settings\n\n"
+                    f"└ 登録済み同盟の設定を変更します\n\n"
                     f"{theme.trashIcon} **Delete Alliance**\n"
-                    f"└ Remove an existing alliance\n\n"
+                    f"└ 登録済み同盟を削除します\n\n"
                     f"{theme.eyesIcon} **View Alliances**\n"
-                    f"└ List all available alliances\n"
+                    f"└ 登録済み同盟の一覧を表示します\n"
                     f"{theme.lowerDivider}"
                 ),
                 color=theme.emColor1
@@ -305,31 +305,31 @@ class Alliance(commands.Cog):
 
             view = discord.ui.View(timeout=menu_timeout())
             view.add_item(discord.ui.Button(
-                label="Add Alliance",
+                label="同盟を追加",
                 emoji=theme.addIcon,
                 style=discord.ButtonStyle.success,
                 custom_id="add_alliance"
             ))
             view.add_item(discord.ui.Button(
-                label="Edit Alliance",
+                label="同盟を編集",
                 emoji=theme.editListIcon,
                 style=discord.ButtonStyle.primary,
                 custom_id="edit_alliance"
             ))
             view.add_item(discord.ui.Button(
-                label="Delete Alliance",
+                label="同盟を削除",
                 emoji=theme.trashIcon,
                 style=discord.ButtonStyle.danger,
                 custom_id="delete_alliance"
             ))
             view.add_item(discord.ui.Button(
-                label="View Alliances",
+                label="同盟一覧",
                 emoji=theme.eyesIcon,
                 style=discord.ButtonStyle.primary,
                 custom_id="view_alliances"
             ))
             view.add_item(discord.ui.Button(
-                label="Back",
+                label="戻る",
                 emoji=theme.backIcon,
                 style=discord.ButtonStyle.secondary,
                 custom_id="back_to_alliance_management"
