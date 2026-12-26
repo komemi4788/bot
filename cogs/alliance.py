@@ -442,21 +442,21 @@ class Alliance(commands.Cog):
                     print(f"Error processing interaction with custom_id '{custom_id}': {e}")
                 if not interaction.response.is_done():
                     await interaction.response.send_message(
-                        "An error occurred while processing your request. Please try again.",
+                        "処理中にエラーが発生しました。もう一度お試しください。",
                         ephemeral=True
                     )
 
     async def add_alliance(self, interaction: discord.Interaction):
         if interaction.guild is None:
             await interaction.response.send_message(
-                "Please perform this action in a Discord channel.", ephemeral=True
+                "この操作はDiscordサーバー内で実行してください。", ephemeral=True
             )
             return
         await interaction.response.send_modal(AddAllianceModal(self))
 
     async def edit_alliance(self, interaction: discord.Interaction):
         if interaction.guild is None:
-            await interaction.response.send_message(f"{theme.deniedIcon} This command must be used in a server.", ephemeral=True)
+            await interaction.response.send_message(f"{theme.deniedIcon} このコマンドはサーバー内で使用してください。", ephemeral=True)
             return
 
         user_id = interaction.user.id
@@ -467,8 +467,8 @@ class Alliance(commands.Cog):
 
         if not admin_alliances:
             no_alliance_embed = discord.Embed(
-                title=f"{theme.deniedIcon}No Alliances Found",
-                description="You don't have access to any alliances.",
+                title=f"{theme.deniedIcon}同盟が見つかりません",
+                description="アクセスできる同盟がありません",
                 color=theme.emColor2
             )
             return await interaction.response.send_message(embed=no_alliance_embed, ephemeral=True)
@@ -488,14 +488,14 @@ class Alliance(commands.Cog):
 
         if not alliances:
             no_alliance_embed = discord.Embed(
-                title=f"{theme.deniedIcon}No Alliances Found",
+                title=f"{theme.deniedIcon}同盟が見つかりません",
                 description=(
-                    "There are no alliances registered in the database.\n"
-                    "Please create an alliance first using the `/alliance create` command."
+                    "データベースに同盟が登録されていません。\n"
+                    "先に同盟を作成してください"
                 ),
                 color=theme.emColor2
             )
-            no_alliance_embed.set_footer(text="Use /alliance create to add a new alliance")
+            no_alliance_embed.set_footer(text="同盟を追加するには、同盟作成コマンドを使用してください。")
             return await interaction.response.send_message(embed=no_alliance_embed, ephemeral=True)
 
         alliance_options = [
@@ -522,7 +522,7 @@ class Alliance(commands.Cog):
                 self.clear_items()
                 
                 select = discord.ui.Select(
-                    placeholder=f"Select alliance ({self.current_page + 1}/{self.total_pages})",
+                    placeholder=f"同盟を選択 ({self.current_page + 1}/{self.total_pages})",
                     options=self.pages[self.current_page]
                 )
                 select.callback = self.original_callback
@@ -554,12 +554,12 @@ class Alliance(commands.Cog):
                 
                 embed = interaction.message.embeds[0]
                 embed.description = (
-                    f"**Instructions:**\n"
+                    f"**操作方法:**\n"
                     f"{theme.upperDivider}\n"
-                    f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                    f"**Current Page:** {self.current_page + 1}/{self.total_pages}\n"
-                    f"**Total Alliances:** {sum(len(page) for page in self.pages)}\n"
+                    f"{theme.num1Icon} プルダウンから同盟を選択してください\n"
+                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えます\n\n"
+                    f"**現在のページ:**｛self.current_page + 1}/{self.total_pages}\n"
+                    f"**同盟の総数:** {sum(len(page) for page in self.pages)}\n"
                     f"{theme.lowerDivider}"
                 )
                 await interaction.response.edit_message(embed=embed, view=self)
@@ -570,12 +570,12 @@ class Alliance(commands.Cog):
 
                 embed = interaction.message.embeds[0]
                 embed.description = (
-                    f"**Instructions:**\n"
+                    f"**操作方法:**\n"
                     f"{theme.upperDivider}\n"
-                    f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                    f"**Current Page:** {self.current_page + 1}/{self.total_pages}\n"
-                    f"**Total Alliances:** {sum(len(page) for page in self.pages)}\n"
+                    f"{theme.num1Icon} プルダウンから同盟を選択してください\n"
+                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えます\n\n"
+                    f"**現在のページ:** {self.current_page + 1}/{self.total_pages}\n"
+                    f"**同盟の総数:** {sum(len(page) for page in self.pages)}\n"
                     f"{theme.lowerDivider}"
                 )
                 await interaction.response.edit_message(embed=embed, view=self)
@@ -586,7 +586,7 @@ class Alliance(commands.Cog):
                 alliance_data = next(a for a in alliances if a[0] == alliance_id)
 
                 modal = AllianceModal(
-                    title="Edit Alliance",
+                    title="同盟を編集",
                     default_name=alliance_data[1],
                 )
                 await select_interaction.response.send_modal(modal)
@@ -597,31 +597,31 @@ class Alliance(commands.Cog):
                     await asyncio.to_thread(rename_alliance, alliance_id, alliance_name)
 
                     result_embed = discord.Embed(
-                        title=f"{theme.verifiedIcon} Alliance Successfully Updated",
-                        description="The alliance details have been updated as follows:",
+                        title=f"{theme.verifiedIcon} 同盟を更新しました",
+                        description="同盟情報を次の内容に更新しました:",
                         color=theme.emColor3
                     )
                     info_section = (
-                        f"**🛡️ Alliance Name**\n{alliance_name}\n\n"
-                        f"**🔢 Alliance ID**\n{alliance_id}"
+                        f"**🛡️ 同盟名**\n{alliance_name}\n\n"
+                        f"**🔢 同盟ID**\n{alliance_id}"
                     )
-                    result_embed.add_field(name="Alliance Details", value=info_section, inline=False)
-                    result_embed.set_footer(text="Alliance settings have been successfully saved")
+                    result_embed.add_field(name="同盟情報", value=info_section, inline=False)
+                    result_embed.set_footer(text="同盟の設定を保存しました")
                     result_embed.timestamp = discord.utils.utcnow()
                     await modal.interaction.response.edit_message(embed=result_embed, view=None)
 
                 except Exception as e:
                     error_embed = discord.Embed(
-                        title="Error",
-                        description=f"Error: {str(e)}",
+                        title="エラー",
+                        description=f"エラー: {str(e)}",
                         color=theme.emColor2
                     )
                     await modal.interaction.response.send_message(embed=error_embed, ephemeral=True)
 
             except Exception as e:
                 error_embed = discord.Embed(
-                    title=f"{theme.deniedIcon}Error",
-                    description=f"An error occurred: {str(e)}",
+                    title=f"{theme.deniedIcon}エラー",
+                    description=f"エラーが発生しました: {str(e)}",
                     color=theme.emColor2
                 )
                 if not select_interaction.response.is_done():
@@ -631,19 +631,19 @@ class Alliance(commands.Cog):
 
         view = PaginatedAllianceView(option_pages, select_callback)
         embed = discord.Embed(
-            title=f"{theme.shieldIcon} Alliance Edit Menu",
+            title=f"{theme.shieldIcon} 同盟編集メニュー",
             description=(
-                f"**Instructions:**\n"
+                f"**操作方法:**\n"
                 f"{theme.upperDivider}\n"
-                f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                f"**Current Page:** {1}/{total_pages}\n"
-                f"**Total Alliances:** {len(alliances)}\n"
+                f"{theme.num1Icon} プルダウンから同盟を選択してください\n"
+                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えます\n\n"
+                f"**現在のページ:** {1}/{total_pages}\n"
+                f"**同盟の総数:** {len(alliances)}\n"
                 f"{theme.lowerDivider}"
             ),
             color=theme.emColor1
         )
-        embed.set_footer(text="Use the dropdown menu below to select an alliance")
+        embed.set_footer(text="下のプルダウンから同盟を選択してください")
         embed.timestamp = discord.utils.utcnow()
         
         await interaction.response.send_message(embed=embed, view=view, ephemeral=True)
