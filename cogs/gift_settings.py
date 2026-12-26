@@ -534,14 +534,14 @@ class RedemptionPriorityView(discord.ui.View):
             discord.SelectOption(
                 label=f"{idx}. {name}",
                 value=str(alliance_id),
-                description=f"Priority position {idx}"
+                description=f"優先順位 {idx}番目"
             )
             for idx, (alliance_id, name, _) in enumerate(self.alliances, 1)
         ]
 
         if options:
             self.alliance_select = discord.ui.Select(
-                placeholder="Select an alliance to move",
+                placeholder="順番を変更する同盟を選択",
                 options=options[:25],  # Discord limit
                 row=0
             )
@@ -553,8 +553,8 @@ class RedemptionPriorityView(discord.ui.View):
 
         # Update embed to show selected alliance with marker
         embed = discord.Embed(
-            title=f"{theme.chartIcon} Redemption Priority",
-            description="Configure the order in which alliances receive gift codes.\nSelect an alliance and use the buttons to change its position.",
+            title=f"{theme.chartIcon} 交換優先順位",
+            description="ギフトコードを交換する同盟の優先順位を設定します。\n同盟を選択し、ボタンで順番を変更してください。",
             color=theme.emColor1
         )
 
@@ -564,17 +564,17 @@ class RedemptionPriorityView(discord.ui.View):
             priority_list.append(f"`{idx}.` **{name}**{marker}")
 
         embed.add_field(
-            name="Current Priority Order",
-            value="\n".join(priority_list) if priority_list else "No alliances configured",
+            name="現在の優先順位",
+            value="\n".join(priority_list) if priority_list else "同盟が設定されていません",
             inline=False
         )
 
         await interaction.response.edit_message(embed=embed, view=self)
 
-    @discord.ui.button(label="Move Up", style=discord.ButtonStyle.primary, emoji=f"{theme.upIcon}", row=1)
+    @discord.ui.button(label="上へ移動", style=discord.ButtonStyle.primary, emoji=f"{theme.upIcon}", row=1)
     async def move_up_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         if not self.selected_alliance_id:
-            await interaction.response.send_message("Please select an alliance first.", ephemeral=True)
+            await interaction.response.send_message("先に同盟を選択してください", ephemeral=True)
             return
 
         # Find current position
@@ -596,19 +596,19 @@ class RedemptionPriorityView(discord.ui.View):
         # Find current position
         current_idx = next((i for i, (aid, _, _) in enumerate(self.alliances) if aid == self.selected_alliance_id), None)
         if current_idx is None or current_idx >= len(self.alliances) - 1:
-            await interaction.response.send_message("Alliance is already at the bottom.", ephemeral=True)
+            await interaction.response.send_message("この同盟は既に1番下です", ephemeral=True)
             return
 
         # Swap with the alliance below
         await self._swap_priorities(current_idx, current_idx + 1)
         await self._refresh_view(interaction)
 
-    @discord.ui.button(label="Done", style=discord.ButtonStyle.secondary, emoji=f"{theme.verifiedIcon}", row=1)
+    @discord.ui.button(label="完了", style=discord.ButtonStyle.secondary, emoji=f"{theme.verifiedIcon}", row=1)
     async def done_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.edit_message(
             embed=discord.Embed(
-                title=f"{theme.chartIcon} Priority Updated",
-                description="Redemption priority order has been saved.",
+                title=f"{theme.chartIcon} 優先順位が更新されました",
+                description="交換優先順位を保存しました",
                 color=theme.emColor3
             ),
             view=None
