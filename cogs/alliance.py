@@ -1257,7 +1257,7 @@ class PaginatedDeleteView(discord.ui.View):
         self.clear_items()
         
         select = discord.ui.Select(
-            placeholder=f"Select alliance to delete ({self.current_page + 1}/{self.total_pages})",
+            placeholder=f"削除する同盟を選択 ({self.current_page + 1}/{self.total_pages})",
             options=self.pages[self.current_page]
         )
         select.callback = self.original_callback
@@ -1288,14 +1288,14 @@ class PaginatedDeleteView(discord.ui.View):
         self.update_view()
         
         embed = discord.Embed(
-            title=f"{theme.trashIcon} Delete Alliance",
+            title=f"{theme.trashIcon} 同盟を削除",
             description=(
-                f"**{theme.warnIcon} Warning: This action cannot be undone!**\n"
+                f"**{theme.warnIcon} 警告：この操作は取り消せません！**\n"
                 f"{theme.upperDivider}\n"
-                f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                f"**Current Page:** {self.current_page + 1}/{self.total_pages}\n"
-                f"**Total Alliances:** {sum(len(page) for page in self.pages)}\n"
+                f"{theme.num1Icon} プルダウンから削除する同盟を選択してください\n"
+                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えられます\n\n"
+                f"**現在のページ:** {self.current_page + 1}/{self.total_pages}\n"
+                f"**同盟の総数:** {sum(len(page) for page in self.pages)}\n"
                 f"{theme.lowerDivider}"
             ),
             color=theme.emColor2
@@ -1310,19 +1310,19 @@ class PaginatedDeleteView(discord.ui.View):
         self.update_view()
 
         embed = discord.Embed(
-            title=f"{theme.trashIcon} Delete Alliance",
+            title=f"{theme.trashIcon} 同盟を削除",
             description=(
-                f"**{theme.warnIcon} Warning: This action cannot be undone!**\n"
+                f"**{theme.warnIcon} 警告：この操作は取り消せません！**\n"
                 f"{theme.upperDivider}\n"
-                f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                f"**Current Page:** {self.current_page + 1}/{self.total_pages}\n"
-                f"**Total Alliances:** {sum(len(page) for page in self.pages)}\n"
+                f"{theme.num1Icon} プルダウンから削除する同盟を選択してください\n"
+                f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えられます\n\n"
+                f"**現在のページ:** {self.current_page + 1}/{self.total_pages}\n"
+                f"**同盟の総数:** {sum(len(page) for page in self.pages)}\n"
                 f"{theme.lowerDivider}"
             ),
             color=theme.emColor2
         )
-        embed.set_footer(text=f"{theme.warnIcon} Warning: Deleting an alliance will remove all its data!")
+        embed.set_footer(text=f"{theme.warnIcon} 警告: 同盟を削除すると、関連するすべてのデータが削除されます！")
         embed.timestamp = discord.utils.utcnow()
 
         await interaction.response.edit_message(embed=embed, view=self)
