@@ -721,7 +721,7 @@ async def show_redemption_summary(cog, interaction: discord.Interaction):
         interaction.user.id, interaction.guild_id or 0
     )
     if not alliances:
-        msg = f"{theme.deniedIcon} You have no alliances to configure."
+        msg = f"{theme.deniedIcon} 設定できる同盟がありません"
         if interaction.response.is_done():
             await interaction.followup.send(msg, ephemeral=True)
         else:
@@ -760,25 +760,25 @@ class RedemptionSummaryView(discord.ui.View):
             )
             for aid, name in self.alliances[:25]
         ]
-        select = discord.ui.Select(placeholder="Select an alliance", options=options, row=0)
+        select = discord.ui.Select(placeholder="同盟を選択してください", options=options, row=0)
         select.callback = self._on_alliance
         self.add_item(select)
 
         s = self._settings()
         if s is not None:
-            self._add_toggle("Summary", theme.redeemIcon, bool(s["enabled"]), self._toggle_enabled, row=1)
-            if s["enabled"]:
-                self._add_toggle("Successful", theme.verifiedIcon, bool(s["success"]), self._toggle_success, row=2)
-                self._add_toggle("Already Redeemed", theme.giftIcon, bool(s["already"]), self._toggle_already, row=2)
-                self._add_toggle("Failed", theme.deniedIcon, bool(s["failed"]), self._toggle_failed, row=2)
+            self._add_toggle("交換結果の通知", theme.redeemIcon, bool(s["enabled"]), self._toggle_enabled, row=1)
+            if s["交換成功"]:
+                self._add_toggle("交換成功", theme.verifiedIcon, bool(s["success"]), self._toggle_success, row=2)
+                self._add_toggle("交換済み", theme.giftIcon, bool(s["already"]), self._toggle_already, row=2)
+                self._add_toggle("交換失敗", theme.deniedIcon, bool(s["failed"]), self._toggle_failed, row=2)
 
-        back = discord.ui.Button(label="Back", emoji=f"{theme.backIcon}", style=discord.ButtonStyle.secondary, row=3)
+        back = discord.ui.Button(label="戻る", emoji=f"{theme.backIcon}", style=discord.ButtonStyle.secondary, row=3)
         back.callback = self._back
         self.add_item(back)
 
     def _add_toggle(self, label, emoji, enabled, callback, row):
         btn = discord.ui.Button(
-            label=f"{label}: {'On' if enabled else 'Off'}",
+            label=f"{label}: {'有効' if enabled else '無効'}",
             emoji=f"{emoji}",
             style=discord.ButtonStyle.success if enabled else discord.ButtonStyle.secondary,
             row=row,
@@ -788,24 +788,24 @@ class RedemptionSummaryView(discord.ui.View):
 
     def build_embed(self) -> discord.Embed:
         desc = (
-            "Choose an alliance, then turn its post-redemption summary on or off "
-            "and pick which results it lists.\n\n"
-            "When on, the bot posts one embed in the gift channel after each code "
-            "finishes for that alliance, listing the buckets you enable.\n"
+            "同盟を選択し、交換結果の通知を有効・無効にできます。通知する結果も選択できます。\n\n"
+            
+            "有効にすると、その同盟のギフトコード交換完了後、選択した結果をギフトチャンネルに通知します。\n"
+            
         )
         s = self._settings()
         if s is not None:
             name = next((n for a, n in self.alliances if str(a) == str(self.selected_id)), self.selected_id)
             if not s["enabled"]:
-                state = f"{theme.deniedIcon} Off"
+                state = f"{theme.deniedIcon} 無効"
             else:
                 picked = [lbl for lbl, on in (
-                    ("Successful", s["success"]), ("Already Redeemed", s["already"]), ("Failed", s["failed"])
+                    ("交換成功", s["success"]), ("交換済み", s["already"]), ("交換失敗", s["failed"])
                 ) if on]
-                state = f"{theme.verifiedIcon} On: " + (", ".join(picked) if picked else "no buckets selected yet")
+                state = f"{theme.verifiedIcon} 有効: " + (", ".join(picked) if picked else "通知する結果が選択されていません")
             desc += f"\n{theme.upperDivider}\n**{name}:** {state}\n{theme.lowerDivider}"
         return discord.Embed(
-            title=f"{theme.redeemIcon} Redemption Summary",
+            title=f"{theme.redeemIcon} 交換結果の通知設定",
             description=desc,
             color=theme.emColor1,
         )
