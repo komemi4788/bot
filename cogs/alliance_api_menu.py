@@ -16,8 +16,8 @@ from .pimp_my_bot import (ConfirmView, GlobalAdminView, check_interaction_user, 
 
 logger = logging.getLogger('alliance')
 
-FIELD_LABELS = {"name": "Name", "level": "Furnace level", "kingdom": "State", "power": "Power",
-                "avatar": "Avatar picture",
+FIELD_LABELS = {"name": "名前", "level": "大溶鉱炉レベル", "kingdom": "王国", "power": "戦力",
+                "avatar": "プロフィール画像",
                 **{f"{troop}_tier": f"{troop.title()} tier" for troop in sync.TROOPS}}
 FIELD_EXAMPLES = {"name": "player.nick_name", "level": "player.furnace_level",
                   "kingdom": "player.state", "power": "player.power", "avatar": "player.avatar_url",
@@ -230,23 +230,23 @@ class PlayerSyncView(_SyncView):
 
         self.clear_items()
         primary, secondary = discord.ButtonStyle.primary, discord.ButtonStyle.secondary
-        self._add_button(f"Auto Sync: {'On' if on else 'Off'}", theme.retryIcon,
+        self._add_button(f"自動同期: {'オン' if on else 'オフ'}", theme.retryIcon,
                          discord.ButtonStyle.success if on else secondary, 0, self._on_toggle,
                          not ready and not on)
-        self._add_button("Sync Now", theme.retryIcon, primary, 0, self._on_sync_now, not ready)
-        self._add_button("Sync Alliance", theme.allianceIcon, primary, 0, self._on_sync_alliance, not ready)
-        self._add_button("Interval", theme.timeIcon, primary, 0, self._on_interval)
-        self._add_button("Channels", theme.announceIcon, primary, 0, self._on_channels)
-        self._add_button("Connection", theme.globeIcon, primary, 1, self._on_connection)
-        self._add_button("API Key", theme.shieldIcon, primary, 1, self._on_key)
-        self._add_button("Fields", theme.editListIcon, primary, 1, self._on_fields)
-        self._add_button("Roster", theme.membersIcon, primary, 1, self._on_roster)
-        self._add_button("Troop Tiers", theme.trainingIcon, primary, 1, self._on_troops)
-        self._add_button("Limits", theme.chartIcon, primary, 2, self._on_limits)
-        self._add_button("Test", theme.magnifyingIcon, primary, 2, self._on_test, not ready)
-        self._add_button("Import", theme.importIcon, secondary, 2, self._on_import)
-        self._add_button("Export", theme.exportIcon, secondary, 2, self._on_export)
-        self._add_button("Back", theme.backIcon, secondary, 2, self._on_back)
+        self._add_button("今すぐ同期", theme.retryIcon, primary, 0, self._on_sync_now, not ready)
+        self._add_button("同盟を同期", theme.allianceIcon, primary, 0, self._on_sync_alliance, not ready)
+        self._add_button("同期間隔", theme.timeIcon, primary, 0, self._on_interval)
+        self._add_button("チャンネル設定", theme.announceIcon, primary, 0, self._on_channels)
+        self._add_button("接続設定", theme.globeIcon, primary, 1, self._on_connection)
+        self._add_button("APIキー", theme.shieldIcon, primary, 1, self._on_key)
+        self._add_button("取得項目", theme.editListIcon, primary, 1, self._on_fields)
+        self._add_button("メンバー一覧", theme.membersIcon, primary, 1, self._on_roster)
+        self._add_button("兵士ティア", theme.trainingIcon, primary, 1, self._on_troops)
+        self._add_button("利用制限", theme.chartIcon, primary, 2, self._on_limits)
+        self._add_button("テスト", theme.magnifyingIcon, primary, 2, self._on_test, not ready)
+        self._add_button("インポート", theme.importIcon, secondary, 2, self._on_import)
+        self._add_button("エクスポート", theme.exportIcon, secondary, 2, self._on_export)
+        self._add_button("戻る", theme.backIcon, secondary, 2, self._on_back)
 
         profile = state["profile"]
         setup = "Ready" if ready else f"Still needs {sync.and_list(state['missing'])}"
@@ -457,7 +457,7 @@ class ChannelsView(_SyncView):
 
         self.clear_items()
         if self.names:
-            select = discord.ui.Select(placeholder="Pick an alliance to set its Sync Log", row=0, options=[
+            select = discord.ui.Select(placeholder="同期ログを設定する同盟を選択", row=0, options=[
                 discord.SelectOption(label=name[:100], value=str(aid), default=aid == self.alliance_id)
                 for aid, name in state["alliances"]])
             select.callback = self._on_select
@@ -538,7 +538,7 @@ class FieldPickView(_SyncView):
     async def build_embed(self):
         profile = await asyncio.to_thread(sync.load_setting, "profile")
         self.clear_items()
-        select = discord.ui.Select(placeholder="Choose a field to edit", row=0, options=[
+        select = discord.ui.Select(placeholder="編集する項目を選択", row=0, options=[
             discord.SelectOption(label=label, value=field,
                                  description=(profile["fields"][field] or "Skipped")[:100])
             for field, label in FIELD_LABELS.items()])
@@ -587,7 +587,7 @@ class RosterView(_SyncView):
         state = await asyncio.to_thread(_roster_state)
         profile, tags = state["profile"], state["tags"]
         self.clear_items()
-        fields = discord.ui.Select(placeholder="Choose a member field to edit", row=0, options=[
+        fields = discord.ui.Select(placeholder="編集するメンバー項目を選択", row=0, options=[
             discord.SelectOption(label=FIELD_LABELS[field], value=field,
                                  description=(profile["roster_fields"][field] or "Skipped")[:100])
             for field in sync.ROSTER_FIELDS])
@@ -595,8 +595,8 @@ class RosterView(_SyncView):
         self.add_item(fields)
         self.names = {str(aid): name for aid, name in state["alliances"]}
         if state["alliances"]:
-            alliances = discord.ui.Select(placeholder="Choose an alliance to set its tag", row=1, options=[
-                discord.SelectOption(label=name[:100], value=str(aid), description=f"Tag: {tags.get(str(aid), 'none')}"[:100])
+            alliances = discord.ui.Select(placeholder="タグを設定する同盟を選択", row=1, options=[
+                discord.SelectOption(label=name[:100], value=str(aid), description=f"タグ: {tags.get(str(aid), '未設定')}"[:100])
                 for aid, name in state["alliances"]])
             alliances.callback = self._on_alliance
             self.add_item(alliances)
@@ -792,8 +792,8 @@ def _text_input(label, default=None, placeholder=None, max_length=200, style=dis
 class ConnectionModal(_SyncModal):
     def __init__(self, cog, user_id, profile):
         super().__init__(cog, user_id, "Connection")
-        self.base_url = _text_input("Base URL", profile["base_url"], "https://api.example.com")
-        self.player_path = _text_input("Player path ({id} = player ID)", profile["player_path"],
+        self.base_url = _text_input("APIのベースURL", profile["base_url"], "https://api.example.com")
+        self.player_path = _text_input("プレイヤーのパス ({id} = プレイヤーID)", profile["player_path"],
                                        "/v1/players/{id}")
         self.add_item(self.base_url)
         self.add_item(self.player_path)
@@ -813,9 +813,9 @@ class ConnectionModal(_SyncModal):
 class KeyModal(_SyncModal):
     def __init__(self, cog, user_id, profile):
         super().__init__(cog, user_id, "API Key")
-        self.header = _text_input("Header name", profile["auth_header"], "Authorization or X-Api-Key", 60)
-        self.key = _text_input("Key (include Bearer if the API needs it)", None,
-                               "Leave empty to keep your current key", 500)
+        self.header = _text_input("認証ヘッダー名", profile["auth_header"], "Authorization または X-Api-Key", 60)
+        self.key = _text_input("APIキー（必要な場合はBearerを含める）", None,
+                               "空欄の場合は現在のキーを維持します", 500)
         self.add_item(self.header)
         self.add_item(self.key)
 
@@ -833,8 +833,8 @@ class KeyModal(_SyncModal):
 class LimitsModal(_SyncModal):
     def __init__(self, cog, user_id, profile):
         super().__init__(cog, user_id, "Request Limits")
-        self.per_minute = _text_input("Requests per minute", str(profile["per_minute"]), "30", 4)
-        self.per_day = _text_input("Requests per day", str(profile["per_day"]), "1000", 7)
+        self.per_minute = _text_input("1分あたりのリクエスト数", str(profile["per_minute"]), "30", 4)
+        self.per_day = _text_input("1日あたりのリクエスト数", str(profile["per_day"]), "1000", 7)
         self.add_item(self.per_minute)
         self.add_item(self.per_day)
 
@@ -887,7 +887,7 @@ class FieldPathModal(_SyncModal):
         super().__init__(cog, user_id, f"{FIELD_LABELS[field]} Path")
         self.field, self.group = field, group
         examples, self.view = self.GROUPS[group]
-        self.path = _text_input(f"{FIELD_LABELS[field]} path (leave empty to skip)", current, examples[field])
+        self.path = _text_input(f"{FIELD_LABELS[field]} のパス（空欄で取得しない）", current, examples[field])
         self.add_item(self.path)
 
     async def apply(self):
@@ -903,10 +903,10 @@ class FieldPathModal(_SyncModal):
 class RosterPathModal(_SyncModal):
     def __init__(self, cog, user_id, profile):
         super().__init__(cog, user_id, "Roster")
-        self.roster_path = _text_input("Roster path ({kingdom} and {tag})", profile["roster_path"],
+        self.roster_path = _text_input("メンバー一覧のパス ({kingdom} and {tag})", profile["roster_path"],
                                        "/v1/alliances/{kingdom}/{tag}")
-        self.roster_list = _text_input("Member list path", profile["roster_list"], "members")
-        self.roster_id = _text_input("Player ID path (inside each member)", profile["roster_id"], "id")
+        self.roster_list = _text_input("メンバー一覧の項目", profile["roster_list"], "members")
+        self.roster_id = _text_input("プレイヤーIDの項目（各メンバー内）", profile["roster_id"], "id")
         for item in (self.roster_path, self.roster_list, self.roster_id):
             self.add_item(item)
 
@@ -923,8 +923,8 @@ class TagModal(_SyncModal):
     def __init__(self, cog, user_id, alliance_id, name, current):
         super().__init__(cog, user_id, f"Tag for {name}"[:45])
         self.alliance_id, self.name = alliance_id, name
-        self.tag = _text_input("Alliance tag, as shown in the game", current,
-                               "Leave empty to look members up one by one", 20)
+        self.tag = _text_input("ゲーム内に表示されている同盟タグ", current,
+                               "空欄の場合はメンバーを1人ずつ検索します", 20)
         self.add_item(self.tag)
 
     async def apply(self):
@@ -939,7 +939,7 @@ class TagModal(_SyncModal):
 class ImportModal(_SyncModal):
     def __init__(self, cog, user_id):
         super().__init__(cog, user_id, "Import Setup")
-        self.text = _text_input("Paste the whole setup file", None, '{"base_url": ...}', 4000,
+        self.text = _text_input("設定ファイルの内容をすべて貼り付けてください", None, '{"base_url": ...}', 4000,
                                 discord.TextStyle.paragraph)
         self.add_item(self.text)
 
@@ -958,7 +958,7 @@ class ImportModal(_SyncModal):
 class TestModal(_SyncModal):
     def __init__(self, cog, user_id):
         super().__init__(cog, user_id, "Test One Player")
-        self.fid = _text_input("Player ID", None, "A member's in-game ID", 12)
+        self.fid = _text_input("プレイヤーID", None, "メンバーのゲーム内ID", 12)
         self.add_item(self.fid)
 
     async def on_submit(self, interaction: discord.Interaction):
@@ -1053,7 +1053,7 @@ class ScheduleModal(_SyncModal):
         super().__init__(cog, user_id, "Sync Interval" if kind == sync.SYNC else "Troop Check Schedule")
         self.kind, self.confirm = kind, confirm
         label = "Time between syncs" if kind == sync.SYNC else "Time between troop checks"
-        self.when = _text_input(label, sync.short_hours(hours) if hours else None, "Like 12h, 3d or 2d5h", 20)
+        self.when = _text_input(label, sync.short_hours(hours) if hours else None, "例: 12h, 3d or 2d5h", 20)
         self.add_item(self.when)
 
     async def on_submit(self, interaction: discord.Interaction):
