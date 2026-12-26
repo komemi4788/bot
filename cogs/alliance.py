@@ -984,7 +984,7 @@ class PostCreateChannelPromptView(discord.ui.View):
             title=f"{theme.verifiedIcon} 同盟を作成しました: {self.alliance_name}",
             description=(
                 f"{theme.upperDivider}\n"
-                f" この同盟で使用するチャンネルを設定してください。ギフトコードの交換結果を記録するため、交換ログの設定をおすすめします。""
+                f" この同盟で使用するチャンネルを設定してください。ギフトコードの交換結果を記録するため、交換ログの設定をおすすめします。"
                 f"\n\n"
                 f"**操作方法**\n"
                 f"{theme.settingsIcon} **チャンネルを設定**\n"
