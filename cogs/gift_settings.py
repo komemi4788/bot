@@ -463,7 +463,7 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
 # View and Modal classes (kept as-is, they use self.cog internally)
 # ---------------------------------------------------------------------------
 
-class TestIDModal(discord.ui.Modal, title="Set Test ID"):
+class TestIDModal(discord.ui.Modal, title="テストIDの設定"):
     def __init__(self, cog):
         super().__init__()
         self.cog = cog
@@ -477,16 +477,16 @@ class TestIDModal(discord.ui.Modal, title="Set Test ID"):
             current_fid = current_kid = ""
 
         self.test_fid = discord.ui.TextInput(
-            label="Player ID (blank = rotate members)",
-            placeholder="Leave blank to validate with random alliance members",
+            label="プレイヤーID（空欄の場合はメンバーを順番に使用）",
+            placeholder="空欄にすると同盟メンバーをランダムに使用します",
             default=current_fid,
             required=False,
             max_length=20
         )
         self.add_item(self.test_fid)
         self.test_kid = discord.ui.TextInput(
-            label="State # (required when an ID is set)",
-            placeholder="The state this player ID is in",
+            label="州番号（IDを設定する場合は必須）",
+            placeholder="このプレイヤーIDが所属する州番号",
             default=current_kid,
             required=False,
             max_length=10
@@ -502,12 +502,12 @@ class TestIDModal(discord.ui.Modal, title="Set Test ID"):
                 self.cog.logger.info(f"Test FID cleared by {interaction.user.id}; validation will rotate alliance members.")
             elif not raw.isdigit():
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} Invalid ID. Enter a numeric player ID, or leave it blank to rotate alliance members.",
+                    f"{theme.deniedIcon} IDが正しくありません。数字のプレイヤーIDを入力するか、空欄にしてください。",
                     ephemeral=True)
                 return
             elif not kid_raw.isdigit():
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} A test ID needs its State number so it can redeem. Enter the state, or clear the ID to rotate members.",
+                    f"{theme.deniedIcon} テストIDを使用するには州番号が必要です。州番号を入力するか、IDを空欄にしてください。",
                     ephemeral=True)
                 return
             else:
@@ -519,7 +519,7 @@ class TestIDModal(discord.ui.Modal, title="Set Test ID"):
         except Exception as e:
             self.cog.logger.exception(f"Error setting test ID: {e}")
             if not interaction.response.is_done():
-                await interaction.response.send_message(f"{theme.deniedIcon} An error occurred: {str(e)}", ephemeral=True)
+                await interaction.response.send_message(f"{theme.deniedIcon} エラーが発生しました: {str(e)}", ephemeral=True)
 
 
 class RedemptionPriorityView(discord.ui.View):
