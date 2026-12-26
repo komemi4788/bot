@@ -137,7 +137,7 @@ async def show_redemption_priority(cog, interaction: discord.Interaction):
         admin_info = cog.settings_cursor.fetchone()
 
         if not admin_info or admin_info[0] != 1:
-            error_msg = f"{theme.deniedIcon} Only global administrators can manage redemption priority."
+            error_msg = f"{theme.deniedIcon} ギフトコードの交換優先順位を管理できるのは全体管理者のみです。"
             if interaction.response.is_done():
                 await interaction.followup.send(error_msg, ephemeral=True)
             else:
@@ -149,7 +149,7 @@ async def show_redemption_priority(cog, interaction: discord.Interaction):
         all_alliances = cog.alliance_cursor.fetchall()
 
         if not all_alliances:
-            error_msg = "No alliances found."
+            error_msg = "同盟が見つかりません。"
             if interaction.response.is_done():
                 await interaction.followup.send(error_msg, ephemeral=True)
             else:
@@ -176,8 +176,8 @@ async def show_redemption_priority(cog, interaction: discord.Interaction):
 
         # Create embed
         embed = discord.Embed(
-            title=f"{theme.chartIcon} Redemption Priority",
-            description="Configure the order in which alliances receive gift codes.\nSelect an alliance and use the buttons to change its position.",
+            title=f"{theme.chartIcon} 交換優先順位",
+            description="ギフトコードを交換する同盟の優先順位を設定します。\n同盟を選択し、ボタンで順番を変更してください。",
             color=theme.emColor1
         )
 
@@ -187,8 +187,8 @@ async def show_redemption_priority(cog, interaction: discord.Interaction):
             priority_list.append(f"`{idx}.` **{name}**")
 
         embed.add_field(
-            name="Current Priority Order",
-            value="\n".join(priority_list) if priority_list else "No alliances configured",
+            name="現在の優先順位",
+            value="\n".join(priority_list) if priority_list else "同盟が設定されていません。",
             inline=False
         )
 
@@ -201,7 +201,7 @@ async def show_redemption_priority(cog, interaction: discord.Interaction):
 
     except Exception as e:
         cog.logger.exception(f"Error in show_redemption_priority: {e}")
-        error_msg = f"An error occurred: {str(e)}"
+        error_msg = f"エラーが発生しました。: {str(e)}"
         if interaction.response.is_done():
             await interaction.followup.send(error_msg, ephemeral=True)
         else:
@@ -212,7 +212,7 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
     admin_info = await cog.get_admin_info(interaction.user.id)
     if not admin_info:
         await interaction.response.send_message(
-            f"{theme.deniedIcon} You are not authorized to perform this action.",
+            f"{theme.deniedIcon} この操作を行う権限がありません。",
             ephemeral=True
         )
         return
@@ -221,8 +221,8 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
     if not available_alliances:
         await interaction.response.send_message(
             embed=discord.Embed(
-                title=f"{theme.deniedIcon} No Available Alliances",
-                description="You don't have access to any alliances.",
+                title=f"{theme.deniedIcon} 利用可能な同盟がありません。",
+                description="アクセスできる同盟がありません。",
                 color=theme.emColor2
             ),
             ephemeral=True
@@ -241,27 +241,27 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
             alliances_with_counts.append((alliance_id, name, member_count))
 
     auto_gift_embed = discord.Embed(
-        title=f"{theme.settingsIcon} Gift Code Settings",
+        title=f"{theme.settingsIcon} ギフトコード設定",
         description=(
-            f"Select an alliance to configure automatic redemption:\n\n"
-            f"**Alliance List**\n"
+            f"自動交換を設定する同盟を選択してください:\n\n"
+            f"**同盟一覧**\n"
             f"{theme.upperDivider}\n"
-            f"Select an alliance from the list below:\n"
+            f"以下の一覧から同盟を選択してください:\n"
         ),
         color=theme.emColor1
     )
 
     view = AllianceSelectView(alliances_with_counts, cog, context="giftcode", extra_options=[
         discord.SelectOption(
-            label="ENABLE ALL ALLIANCES",
+            label="全同盟で有効化",
             value="enable_all",
-            description="Enable automatic redemption for all alliances",
+            description="全ての同盟で自動交換を有効にします",
             emoji=f"{theme.verifiedIcon}"
         ),
         discord.SelectOption(
-            label="DISABLE ALL ALLIANCES",
+            label="全同盟で無効化",
             value="disable_all",
-            description="Disable automatic redemption for all alliances",
+            description="全ての同盟で自動交換を無効にします",
             emoji=f"{theme.deniedIcon}"
         ),
     ])
