@@ -105,21 +105,21 @@ async def list_gift_codes(cog, interaction: discord.Interaction):
 
     if not codes:
         await interaction.response.send_message(
-            "No active gift codes found in the database.",
+            "有効なギフトコードがありません。",
             ephemeral=True
         )
         return
 
     embed = discord.Embed(
-        title=f"{theme.giftIcon} Active Gift Codes",
-        description="Currently active and valid gift codes.",
+        title=f"{theme.giftIcon} 有効なギフトコード",
+        description="現在有効なギフトコード一覧です。",
         color=theme.emColor1
     )
 
     for code, date, used_count in codes:
         embed.add_field(
-            name=f"Code: {code}",
-            value=f"Created: {date}\nUsed by: {used_count} users",
+            name=f"コード: {code}",
+            value=f"登録日: {date}\n使用人数: {used_count} 人",
             inline=False
         )
 
@@ -141,8 +141,8 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
         if not is_admin:
             await interaction.response.send_message(
                 embed=discord.Embed(
-                    title=f"{theme.deniedIcon} Unauthorized Access",
-                    description="This action requires Global Admin privileges.",
+                    title=f"{theme.deniedIcon} 権限がありません。",
+                    description="この操作には全体管理者の権限が必要です。",
                     color=theme.emColor2
                 ),
                 ephemeral=True
@@ -167,8 +167,8 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
         if not codes:
             await interaction.response.send_message(
                 embed=discord.Embed(
-                    title=f"{theme.deniedIcon} No Gift Codes",
-                    description="There are no gift codes in the database to delete.",
+                    title=f"{theme.deniedIcon} ギフトコードがありません。",
+                    description="削除できるギフトコードがありません。",
                     color=theme.emColor2
                 ),
                 ephemeral=True
@@ -192,8 +192,8 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
 
             select_options.append(
                 discord.SelectOption(
-                    label=f"Code: {code}",
-                    description=f"{status_display} | Created: {date} | Used: {used_count}",
+                    label=f"コード: {code}",
+                    description=f"{status_display} | 登録日: {date} | 使用人: {used_count}人",
                     value=code
                 )
             )
@@ -202,8 +202,8 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
         if not select_options:
             await interaction.response.send_message(
                 embed=discord.Embed(
-                    title=f"{theme.deniedIcon} No Gift Codes Available",
-                    description="No gift codes found in the database to delete.",
+                    title=f"{theme.deniedIcon} 利用可能なギフトコードがありません。",
+                    description="削除対象のギフトコードが見つかりません。",
                     color=theme.emColor2
                 ),
                 ephemeral=True
@@ -211,7 +211,7 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
             return
 
         select = discord.ui.Select(
-            placeholder="Select a gift code to delete",
+            placeholder="削除するギフトコードを選択してください。",
             options=select_options
         )
 
@@ -220,12 +220,12 @@ async def delete_gift_code(cog, interaction: discord.Interaction):
 
             confirm = discord.ui.Button(
                 style=discord.ButtonStyle.danger,
-                label="Confirm Delete",
+                label="削除を確定",
                 custom_id="confirm"
             )
             cancel = discord.ui.Button(
                 style=discord.ButtonStyle.secondary,
-                label="Cancel",
+                label="キャンセル",
                 custom_id="cancel"
             )
 
