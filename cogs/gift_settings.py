@@ -101,7 +101,7 @@ async def get_validation_fid(cog):
 def build_solver_status_field(cog):
     """(name, value) embed field: validation-FID mode + redemption stats since startup."""
     test_fid = get_test_fid(cog)
-    fid_line = f"`{test_fid}` (fixed)" if test_fid and test_fid != "45379845" else "Rotating alliance members"
+    fid_line = f"`{test_fid}` (固定)" if test_fid and test_fid != "45379845" else "同盟メンバーを順番に使用"
 
     stats = cog.processing_stats
     submissions = stats.get("redemption_submissions", 0)
@@ -110,12 +110,12 @@ def build_solver_status_field(cog):
     pass_rate = (s_ok / (s_ok + s_fail) * 100) if (s_ok + s_fail) > 0 else 0
 
     value = (
-        f"{theme.fidIcon} **Validation ID:** {fid_line}\n"
-        f"{theme.chartIcon} **Redemption Submissions:** `{submissions}`\n"
-        f"{theme.verifiedIcon} **Success:** `{s_ok}` \u00b7 {theme.deniedIcon} **Failure:** `{s_fail}`\n"
-        f"{theme.chartIcon} **Server Pass Rate:** `{pass_rate:.1f}%`"
+        f"{theme.fidIcon} **確認用ID:** {fid_line}\n"
+        f"{theme.chartIcon} **交換処理数:** `{submissions}`\n"
+        f"{theme.verifiedIcon} **成功:** `{s_ok}` \u00b7 {theme.deniedIcon} **失敗:** `{s_fail}`\n"
+        f"{theme.chartIcon} **サーバー成功率:** `{pass_rate:.1f}%`"
     )
-    return f"{theme.searchIcon} Redemption (since startup)", value
+    return f"{theme.searchIcon} 交換状況 (起動後)", value
 
 
 def clear_test_fid(cog):
