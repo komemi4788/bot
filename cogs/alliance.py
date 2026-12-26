@@ -558,7 +558,7 @@ class Alliance(commands.Cog):
                     f"{theme.upperDivider}\n"
                     f"{theme.num1Icon} プルダウンから同盟を選択してください\n"
                     f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えます\n\n"
-                    f"**現在のページ:**｛self.current_page + 1}/{self.total_pages}\n"
+                    f"**現在のページ:**{self.current_page + 1}/{self.total_pages}\n"
                     f"**同盟の総数:** {sum(len(page) for page in self.pages)}\n"
                     f"{theme.lowerDivider}"
                 )
