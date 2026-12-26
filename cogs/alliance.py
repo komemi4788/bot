@@ -951,8 +951,8 @@ class AllianceModal(discord.ui.Modal):
         super().__init__(title=title)
 
         self.name = discord.ui.TextInput(
-            label="Alliance Name",
-            placeholder="Enter alliance name",
+            label="同盟名",
+            placeholder="同盟名を入力してください",
             default=default_name,
             required=True
         )
@@ -975,39 +975,39 @@ class PostCreateChannelPromptView(discord.ui.View):
         is_admin, _ = PermissionManager.is_admin(interaction.user.id)
         if not is_admin:
             await interaction.response.send_message(
-                f"{theme.deniedIcon} Admins only.", ephemeral=True
+                f"{theme.deniedIcon} 管理者のみ操作できます", ephemeral=True
             )
         return is_admin
 
     def build_embed(self) -> discord.Embed:
         return discord.Embed(
-            title=f"{theme.verifiedIcon} Alliance Created: {self.alliance_name}",
+            title=f"{theme.verifiedIcon} 同盟を作成しました: {self.alliance_name}",
             description=(
                 f"{theme.upperDivider}\n"
-                f"Set up this alliance's channels now. A Redemption Log is recommended "
-                f"so gift code results get logged.\n\n"
-                f"**Controls**\n"
-                f"{theme.settingsIcon} **Set Up Channels**\n"
-                f"└ Configure the ID, Activity Log, Redemption Log, and Sync Log channels\n\n"
-                f"{theme.forwardIcon} **Skip for Now**\n"
-                f"└ Go to the alliance hub (Channel Setup stays available there)\n"
+                f" この同盟で使用するチャンネルを設定してください。ギフトコードの交換結果を記録するため、交換ログの設定をおすすめします。""
+                f"\n\n"
+                f"**操作方法**\n"
+                f"{theme.settingsIcon} **チャンネルを設定**\n"
+                f"└ ID、活動ログ、交換ログ、同期ログのチャンネルを設定します\n\n"
+                f"{theme.forwardIcon} **今はスキップ**\n"
+                f"└ 同盟管理画面に進みます（チャンネル設定は後からでも可能です）\n"
                 f"{theme.lowerDivider}"
             ),
             color=theme.emColor1,
         )
 
-    @discord.ui.button(label="Set Up Channels", emoji=theme.settingsIcon, style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="チャンネルを設定", emoji=theme.settingsIcon, style=discord.ButtonStyle.primary)
     async def setup_channels(self, interaction: discord.Interaction, button: discord.ui.Button):
         channels_cog = self.cog.bot.get_cog("AllianceChannels")
         if not channels_cog:
             await interaction.response.send_message(
-                f"{theme.deniedIcon} Channel Setup module not found.", ephemeral=True
+                f"{theme.deniedIcon} チャンネル設定の機能が見つかりません。", ephemeral=True
             )
             return
         self.stop()
         await channels_cog.show_channel_setup_for(interaction, self.alliance_id)
 
-    @discord.ui.button(label="Skip for Now", emoji=theme.forwardIcon, style=discord.ButtonStyle.secondary)
+    @discord.ui.button(label="今はスキップ", emoji=theme.forwardIcon, style=discord.ButtonStyle.secondary)
     async def skip(self, interaction: discord.Interaction, button: discord.ui.Button):
         self.stop()
         main_menu = self.cog.bot.get_cog("MainMenu")
@@ -1021,18 +1021,18 @@ class AddAllianceModal(discord.ui.Modal):
     Creation ends on a prompt encouraging Channel Setup for the new alliance."""
 
     def __init__(self, cog):
-        super().__init__(title="Add Alliance")
+        super().__init__(title="同盟を追加")
         self.cog = cog
         self.name_input = discord.ui.TextInput(
-            label="Alliance Name",
-            placeholder="Enter the new alliance name",
+            label="同盟名",
+            placeholder="新しい同盟名を入力してください",
             required=True,
             max_length=50,
         )
         self.add_item(self.name_input)
         self.kid_input = discord.ui.TextInput(
-            label="State # (optional)",
-            placeholder="The alliance's home state number",
+            label="王国番号（任意）",
+            placeholder="同盟の所属王国番号を入力してください",
             required=False,
             max_length=10,
         )
@@ -1042,7 +1042,7 @@ class AddAllianceModal(discord.ui.Modal):
         alliance_name = self.name_input.value.strip()
         if not alliance_name:
             await interaction.response.send_message(
-                f"{theme.deniedIcon} Alliance name cannot be empty.", ephemeral=True
+                f"{theme.deniedIcon} 同盟名を入力してください。", ephemeral=True
             )
             return
 
@@ -1055,8 +1055,8 @@ class AddAllianceModal(discord.ui.Modal):
                     raise ValueError
             except ValueError:
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} State must be a positive whole number "
-                    f"(or leave blank for no restriction).",
+                    f"{theme.deniedIcon} 王国番号は正の整数で入力してください。 "
+                    f"(制限しない場合は空欄にしてください).",
                     ephemeral=True,
                 )
                 return
@@ -1069,7 +1069,7 @@ class AddAllianceModal(discord.ui.Modal):
                 )
                 if cursor.fetchone():
                     await interaction.response.send_message(
-                        f"{theme.deniedIcon} An alliance named **{alliance_name}** already exists.",
+                        f"{theme.deniedIcon} **{alliance_name}** という同盟は既に登録されています。",
                         ephemeral=True,
                     )
                     return
@@ -1110,7 +1110,7 @@ class AddAllianceModal(discord.ui.Modal):
             print(f"Error creating alliance '{alliance_name}': {e}")
             try:
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} Failed to create alliance: {e}",
+                    f"{theme.deniedIcon} 同盟の作成に失敗しました: {e}",
                     ephemeral=True,
                 )
             except Exception:
