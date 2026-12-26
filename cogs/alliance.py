@@ -651,7 +651,7 @@ class Alliance(commands.Cog):
     async def delete_alliance(self, interaction: discord.Interaction):
         try:
             if interaction.guild is None:
-                await interaction.response.send_message(f"{theme.deniedIcon} This command must be used in a server.", ephemeral=True)
+                await interaction.response.send_message(f"{theme.deniedIcon} このコマンドはサーバー内で使用してください。", ephemeral=True)
                 return
 
             user_id = interaction.user.id
@@ -662,8 +662,8 @@ class Alliance(commands.Cog):
 
             if not admin_alliances:
                 no_alliance_embed = discord.Embed(
-                    title=f"{theme.deniedIcon}No Alliances Found",
-                    description="You don't have access to any alliances.",
+                    title=f"{theme.deniedIcon}同盟が見つかりません",
+                    description="アクセスできる同盟がありません。",
                     color=theme.emColor2
                 )
                 await interaction.response.send_message(embed=no_alliance_embed, ephemeral=True)
@@ -674,8 +674,8 @@ class Alliance(commands.Cog):
 
             if not alliances:
                 no_alliance_embed = discord.Embed(
-                    title=f"{theme.deniedIcon}No Alliances Found",
-                    description="There are no alliances to delete.",
+                    title=f"{theme.deniedIcon}同盟が見つかりません",
+                    description="削除できる同盟がありません",
                     color=theme.emColor2
                 )
                 await interaction.response.send_message(embed=no_alliance_embed, ephemeral=True)
@@ -694,7 +694,7 @@ class Alliance(commands.Cog):
                 discord.SelectOption(
                     label=f"{name[:40]} (ID: {alliance_id})",
                     value=f"{alliance_id}",
-                    description=f"{theme.membersIcon} Members: {alliance_members[alliance_id]} | Click to delete",
+                    description=f"{theme.membersIcon} メンバー数：{alliance_members[alliance_id]}人 \| クリックして削除",
                     emoji=theme.trashIcon
                 ) for alliance_id, name in alliances
             ]
@@ -702,19 +702,19 @@ class Alliance(commands.Cog):
             option_pages = [all_options[i:i + items_per_page] for i in range(0, len(all_options), items_per_page)]
             
             embed = discord.Embed(
-                title=f"{theme.trashIcon} Delete Alliance",
+                title=f"{theme.trashIcon} 同盟を削除",
                 description=(
-                    f"**{theme.warnIcon} Warning: This action cannot be undone!**\n"
+                    f"**{theme.warnIcon} 警告: この操作は取り消せません!**\n"
                     f"{theme.upperDivider}\n"
-                    f"{theme.num1Icon} Select an alliance from the dropdown menu\n"
-                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} buttons to navigate between pages\n\n"
-                    f"**Current Page:** 1/{len(option_pages)}\n"
-                    f"**Total Alliances:** {len(alliances)}\n"
+                    f"{theme.num1Icon} プルダウンから削除する同盟を選択してください\n"
+                    f"{theme.num2Icon} Use {theme.prevIcon} {theme.nextIcon} ボタンでページを切り替えます\n\n"
+                    f"**現在のページ:** 1/{len(option_pages)}\n"
+                    f"**同盟の総数:** {len(alliances)}\n"
                     f"{theme.lowerDivider}"
                 ),
                 color=theme.emColor2
             )
-            embed.set_footer(text=f"{theme.warnIcon} Warning: Deleting an alliance will remove all its data!")
+            embed.set_footer(text=f"{theme.warnIcon} 警告：同盟を削除すると、関連するすべてのデータが削除されます！")
             embed.timestamp = discord.utils.utcnow()
 
             view = PaginatedDeleteView(option_pages, self.alliance_delete_callback)
@@ -725,8 +725,8 @@ class Alliance(commands.Cog):
             logger.error(f"Error in delete_alliance: {e}")
             print(f"Error in delete_alliance: {e}")
             error_embed = discord.Embed(
-                title=f"{theme.deniedIcon}Error",
-                description="An error occurred while loading the delete menu.",
+                title=f"{theme.deniedIcon}エラー",
+                description="同盟の削除メニューの読み込み中にエラーが発生しました。",
                 color=theme.emColor2
             )
             await interaction.response.send_message(embed=error_embed, ephemeral=True)
@@ -742,7 +742,7 @@ class Alliance(commands.Cog):
                 alliance_data = cursor.fetchone()
 
             if not alliance_data:
-                await interaction.response.send_message("Alliance not found.", ephemeral=True)
+                await interaction.response.send_message("同盟が見つかりません", ephemeral=True)
                 return
 
             alliance_name = alliance_data[0]
@@ -778,21 +778,21 @@ class Alliance(commands.Cog):
                 alliance_logs_count = cursor.fetchone()[0]
 
             confirm_embed = discord.Embed(
-                title=f"{theme.warnIcon} Confirm Alliance Deletion",
+                title=f"{theme.warnIcon} 同盟の削除確認",
                 description=(
-                    f"Are you sure you want to delete this alliance?\n\n"
+                    f"本当にこの同盟を削除しますか?\n\n"
                     f"**Alliance Details:**\n"
-                    f"{theme.allianceIcon} **Name:** {alliance_name}\n"
+                    f"{theme.allianceIcon} **同盟名:** {alliance_name}\n"
                     f"{theme.levelIcon} **ID:** {alliance_id}\n"
-                    f"{theme.membersIcon} **Members:** {users_count}\n\n"
-                    f"**Data to be Deleted:**\n"
-                    f"{theme.settingsIcon} Alliance Settings: {settings_count}\n"
-                    f"{theme.membersIcon} User Records: {users_count}\n"
-                    f"{theme.allianceIcon} Admin Server Records: {admin_server_count}\n"
-                    f"{theme.announceIcon} Gift Channels: {gift_channels_count}\n"
-                    f"{theme.chartIcon} Gift Code Controls: {gift_code_control_count}\n"
-                    f"{theme.listIcon} Alliance Logs: {alliance_logs_count}\n\n"
-                    f"**{theme.warnIcon} WARNING: This action cannot be undone!**"
+                    f"{theme.membersIcon} **メンバー数:** {users_count}\n\n"
+                    f"**削除されるデータ:**\n"
+                    f"{theme.settingsIcon} 同盟設定: {settings_count}\n"
+                    f"{theme.membersIcon} ユーザー情報: {users_count}\n"
+                    f"{theme.allianceIcon} 管理者サーバー情報: {admin_server_count}\n"
+                    f"{theme.announceIcon} ギフトコード用チャンネル: {gift_channels_count}\n"
+                    f"{theme.chartIcon} ギフトコード設定: {gift_code_control_count}\n"
+                    f"{theme.listIcon} 同盟ログ: {alliance_logs_count}\n\n"
+                    f"**{theme.warnIcon} 警告: この操作は取り消せません!**"
                 ),
                 color=theme.emColor2
             )
