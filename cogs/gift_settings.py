@@ -306,13 +306,13 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
 
                 status_text = "enabled" if status == 1 else "disabled"
                 success_embed = discord.Embed(
-                    title=f"{theme.verifiedIcon} Automatic Redemption Updated",
+                    title=f"{theme.verifiedIcon} 自動交換設定を更新しました",
                     description=(
-                        f"**Configuration Details**\n"
+                        f"**設定内容**\n"
                         f"{theme.upperDivider}\n"
-                        f"{theme.globeIcon} **Scope:** All Alliances\n"
-                        f"{theme.chartIcon} **Status:** Automatic redemption {status_text}\n"
-                        f"{theme.userIcon} **Updated by:** {select_interaction.user.mention}\n"
+                        f"{theme.globeIcon} **対象:** 全ての同盟\n"
+                        f"{theme.chartIcon} **状態:** 自動交換 {status_text}\n"
+                        f"{theme.userIcon} **更新者:** {select_interaction.user.mention}\n"
                         f"{theme.lowerDivider}\n"
                     ),
                     color=theme.emColor3
@@ -325,19 +325,19 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
                 return
 
             alliance_id = int(selected_value)
-            alliance_name = next((name for aid, name in available_alliances if aid == alliance_id), "Unknown")
+            alliance_name = next((name for aid, name in available_alliances if aid == alliance_id), "不明")
 
             current_setting = "enabled" if current_status.get(alliance_id, 0) == 1 else "disabled"
 
             confirm_embed = discord.Embed(
-                title=f"{theme.settingsIcon} Automatic Redemption Configuration",
+                title=f"{theme.settingsIcon} 自動交換設定",
                 description=(
-                    f"**Alliance Details**\n"
+                    f"**同盟情報**\n"
                     f"{theme.upperDivider}\n"
-                    f"{theme.allianceIcon} **Alliance:** {alliance_name}\n"
-                    f"{theme.chartIcon} **Current Status:** Automatic redemption is {current_setting}\n"
+                    f"{theme.allianceIcon} **同盟:** {alliance_name}\n"
+                    f"{theme.chartIcon} **現在の状態:** 自動交換は {current_setting}\n"
                     f"{theme.lowerDivider}\n\n"
-                    f"Do you want to enable or disable automatic redemption for this alliance?"
+                    f"この同盟の自動交換を有効または無効にしますか？"
                 ),
                 color=discord.Color.yellow()
             )
@@ -377,13 +377,13 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
 
                     status_text = "enabled" if status == 1 else "disabled"
                     success_embed = discord.Embed(
-                        title=f"{theme.verifiedIcon} Automatic Redemption Updated",
+                        title=f"{theme.verifiedIcon} 自動交換設定を更新しました",
                         description=(
-                            f"**Configuration Details**\n"
+                            f"**設定内容**\n"
                             f"{theme.upperDivider}\n"
-                            f"{theme.allianceIcon} **Alliance:** {alliance_name}\n"
-                            f"{theme.chartIcon} **Status:** Automatic redemption {status_text}\n"
-                            f"{theme.userIcon} **Updated by:** {button_interaction.user.mention}\n"
+                            f"{theme.allianceIcon} **同盟:** {alliance_name}\n"
+                            f"{theme.chartIcon} **状態:** 自動交換 {status_text}\n"
+                            f"{theme.userIcon} **更新者:** {button_interaction.user.mention}\n"
                             f"{theme.lowerDivider}\n"
                         ),
                         color=theme.emColor3
@@ -398,17 +398,17 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
                     cog.logger.exception(f"Button callback error: {str(e)}")
                     if not button_interaction.response.is_done():
                         await button_interaction.response.send_message(
-                            f"{theme.deniedIcon} An error occurred while updating the settings.",
+                            f"{theme.deniedIcon} 設定の更新中にエラーが発生しました。",
                             ephemeral=True
                         )
                     else:
                         await button_interaction.followup.send(
-                            f"{theme.deniedIcon} An error occurred while updating the settings.",
+                            f"{theme.deniedIcon} 設定の更新中にエラーが発生しました。",
                             ephemeral=True
                         )
 
             confirm_button = discord.ui.Button(
-                label="Enable",
+                label="有効にする",
                 emoji=f"{theme.verifiedIcon}",
                 style=discord.ButtonStyle.success,
                 custom_id="confirm"
@@ -416,7 +416,7 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
             confirm_button.callback = button_callback
 
             deny_button = discord.ui.Button(
-                label="Disable",
+                label="無効にする",
                 emoji=f"{theme.deniedIcon}",
                 style=discord.ButtonStyle.danger,
                 custom_id="deny"
@@ -441,12 +441,12 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
             cog.logger.exception(f"Error in alliance selection: {e}")
             if not select_interaction.response.is_done():
                 await select_interaction.response.send_message(
-                    f"{theme.deniedIcon} An error occurred while processing your selection.",
+                    f"{theme.deniedIcon} 選択の処理中にエラーが発生しました。",
                     ephemeral=True
                 )
             else:
                 await select_interaction.followup.send(
-                    f"{theme.deniedIcon} An error occurred while processing your selection.",
+                    f"{theme.deniedIcon} 選択の処理中にエラーが発生しました。",
                     ephemeral=True
                 )
 
