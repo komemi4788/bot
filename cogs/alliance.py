@@ -1121,11 +1121,11 @@ class EditNameModal(discord.ui.Modal):
     """Single-field alliance name editor. Updates alliance_list.name on submit."""
 
     def __init__(self, alliance_id: int, current_name: str):
-        super().__init__(title="Edit Alliance Name")
+        super().__init__(title="同盟名を編集")
         self.alliance_id = alliance_id
         self.name_input = discord.ui.TextInput(
-            label="Alliance Name",
-            placeholder="Enter the new alliance name",
+            label="同盟名",
+            placeholder="新しい同盟名を入力してください",
             default=current_name,
             required=True,
             max_length=50,
@@ -1136,16 +1136,16 @@ class EditNameModal(discord.ui.Modal):
         new_name = self.name_input.value.strip()
         if not new_name:
             await interaction.response.send_message(
-                f"{theme.deniedIcon} Alliance name cannot be empty.", ephemeral=True
+                f"{theme.deniedIcon} 同盟名を入力してください", ephemeral=True
             )
             return
         try:
             await asyncio.to_thread(rename_alliance, self.alliance_id, new_name)
 
             embed = discord.Embed(
-                title=f"{theme.verifiedIcon} Alliance Renamed",
+                title=f"{theme.verifiedIcon} 同盟名を変更しました",
                 description=(
-                    f"{theme.allianceIcon} **Name:** {new_name}\n"
+                    f"{theme.allianceIcon} **同盟名:** {new_name}\n"
                     f"{theme.fidIcon} **ID:** {self.alliance_id}"
                 ),
                 color=theme.emColor3,
@@ -1156,7 +1156,7 @@ class EditNameModal(discord.ui.Modal):
             print(f"Error renaming alliance {self.alliance_id}: {e}")
             try:
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} Failed to rename alliance.", ephemeral=True
+                    f"{theme.deniedIcon} 同盟名の変更に失敗しました", ephemeral=True
                 )
             except Exception:
                 pass
@@ -1169,14 +1169,14 @@ class EditStateModal(discord.ui.Modal):
 
     def __init__(self, alliance_id: int, alliance_name: str,
                  current_kid, conn, bot):
-        super().__init__(title="Set Alliance State")
+        super().__init__(title="同盟の王国番号を設定")
         self.alliance_id = alliance_id
         self.alliance_name = alliance_name
         self.conn = conn
         self.bot = bot
         self.kid_input = discord.ui.TextInput(
-            label="State # (blank = clear)",
-            placeholder="The alliance's state number",
+            label="王国番号（空欄で解除）",
+            placeholder="同盟の王国番号を入力してください",
             default=("" if current_kid is None else str(current_kid)),
             required=False,
             max_length=10,
@@ -1193,8 +1193,8 @@ class EditStateModal(discord.ui.Modal):
                     raise ValueError
             except ValueError:
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} State must be a positive whole number "
-                    f"(or leave blank to clear).",
+                    f"{theme.deniedIcon} 王国番号は正の整数で入力してください "
+                    f"(解除する場合は空欄にしてください).",
                     ephemeral=True,
                 )
                 return
@@ -1218,7 +1218,7 @@ class EditStateModal(discord.ui.Modal):
             print(f"Error setting state on alliance {self.alliance_id}: {e}")
             try:
                 await interaction.response.send_message(
-                    f"{theme.deniedIcon} Failed to update state.", ephemeral=True
+                    f"{theme.deniedIcon} 王国番号の更新に失敗しました", ephemeral=True
                 )
             except Exception:
                 pass
@@ -1226,13 +1226,13 @@ class EditStateModal(discord.ui.Modal):
 
         if new_kid is None:
             result = (
-                f"{theme.verifiedIcon} **{self.alliance_name}** home state cleared."
+                f"{theme.verifiedIcon} **{self.alliance_name}** の王国番号を解除しました"
             )
         else:
             result = (
-                f"{theme.verifiedIcon} **{self.alliance_name}** home state set to #{new_kid}. "
-                f"Members can inherit it and redemption will use it. Use **State Lock** to also "
-                f"reject players from other states."
+                f"{theme.verifiedIcon} **{self.alliance_name}** の所属王国を #{new_kid} に設定しました "
+                f" メンバーの登録やギフトコード交換にこの王国番号が使用されます。別の王国のメンバーを制限するには **王国制限** を有効にしてください"
+                f""
             )
 
         # Return to the hub and report the result as a dismissible ephemeral.
