@@ -847,26 +847,26 @@ class Alliance(commands.Cog):
                         conn.commit()
 
                     cleanup_embed = discord.Embed(
-                        title=f"{theme.verifiedIcon} Alliance Successfully Deleted",
+                        title=f"{theme.verifiedIcon} 同盟を削除しました",
                         description=(
-                            f"Alliance **{alliance_name}** has been deleted.\n\n"
-                            "**Cleaned Up Data:**\n"
-                            f"{theme.allianceIcon} Alliance Records: {alliance_count}\n"
-                            f"{theme.membersIcon} Users Removed: {users_count_deleted}\n"
-                            f"{theme.settingsIcon} Alliance Settings: {admin_settings_count}\n"
-                            f"{theme.allianceIcon} Admin Server Records: {admin_server_count}\n"
-                            f"{theme.announceIcon} Gift Channels: {gift_channels_count}\n"
-                            f"{theme.chartIcon} Gift Code Controls: {gift_code_control_count}\n"
-                            f"{theme.listIcon} Alliance Logs: {alliance_logs_deleted}"
+                            f"同盟 **{alliance_name}** を削除しました。\n\n"
+                            "**削除したデータ:**\n"
+                            f"{theme.allianceIcon} 同盟情報: {alliance_count}\n"
+                            f"{theme.membersIcon} 削除したユーザー情報: {users_count_deleted}\n"
+                            f"{theme.settingsIcon} 同盟設定: {admin_settings_count}\n"
+                            f"{theme.allianceIcon} 管理者サーバー情報: {admin_server_count}\n"
+                            f"{theme.announceIcon} ギフトコード用チャンネル: {gift_channels_count}\n"
+                            f"{theme.chartIcon} ギフトコード設定: {gift_code_control_count}\n"
+                            f"{theme.listIcon} 同盟ログ: {alliance_logs_deleted}"
                         ),
                         color=theme.emColor3
                     )
-                    cleanup_embed.set_footer(text="All related data has been successfully removed")
+                    cleanup_embed.set_footer(text="関連するすべてのデータを削除しました")
                     cleanup_embed.timestamp = discord.utils.utcnow()
                     
                     cleanup_view = discord.ui.View(timeout=confirm_timeout())
                     back_btn = discord.ui.Button(
-                        label="Back to Alliances",
+                        label="同盟一覧に戻る",
                         emoji=theme.backIcon,
                         style=discord.ButtonStyle.secondary,
                     )
@@ -889,13 +889,13 @@ class Alliance(commands.Cog):
 
                 except Exception as e:
                     error_embed = discord.Embed(
-                        title=f"{theme.deniedIcon}Error",
-                        description=f"An error occurred while deleting the alliance: {str(e)}",
+                        title=f"{theme.deniedIcon}エラー",
+                        description=f"同盟の削除中にエラーが発生しました: {str(e)}",
                         color=theme.emColor2
                     )
                     error_view = discord.ui.View(timeout=confirm_timeout())
                     err_back = discord.ui.Button(
-                        label="Back",
+                        label="戻る",
                         emoji=theme.backIcon,
                         style=discord.ButtonStyle.secondary,
                     )
@@ -917,15 +917,15 @@ class Alliance(commands.Cog):
                 else:
                     await button_interaction.response.edit_message(
                         embed=discord.Embed(
-                            title=f"{theme.deniedIcon} Deletion Cancelled",
-                            description="Alliance deletion has been cancelled.",
+                            title=f"{theme.deniedIcon} 削除をキャンセルしました",
+                            description="同盟の削除をキャンセルしました",
                             color=theme.emColor4,
                         ),
                         view=None,
                     )
 
-            confirm_button = discord.ui.Button(label="Confirm", style=discord.ButtonStyle.danger)
-            cancel_button = discord.ui.Button(label="Cancel", style=discord.ButtonStyle.grey)
+            confirm_button = discord.ui.Button(label="削除を確定", style=discord.ButtonStyle.danger)
+            cancel_button = discord.ui.Button(label="キャンセル", style=discord.ButtonStyle.grey)
             confirm_button.callback = confirm_callback
             cancel_button.callback = cancel_callback
             confirm_view.add_item(confirm_button)
@@ -937,8 +937,8 @@ class Alliance(commands.Cog):
             logger.error(f"Error in alliance_delete_callback: {e}")
             print(f"Error in alliance_delete_callback: {e}")
             error_embed = discord.Embed(
-                title=f"{theme.deniedIcon}Error",
-                description="An error occurred while processing the deletion.",
+                title=f"{theme.deniedIcon}エラー",
+                description="削除処理中にエラーが発生しました。",
                 color=theme.emColor2
             )
             if not interaction.response.is_done():
