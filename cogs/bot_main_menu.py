@@ -140,27 +140,27 @@ class MainMenu(commands.Cog):
         return discord.Embed(
             title=f"{theme.settingsIcon} Settings Menu",
             description=(
-                f"Welcome to the bot settings. Select a category to get started:\n\n"
-                f"**Menu Categories**\n"
+                f"Botの設定画面です。利用したいカテゴリを選択してください：\n\n"
+                f"**メニューカテゴリー**\n"
                 f"{theme.upperDivider}\n"
                 f"{theme.allianceIcon} **Alliances**\n"
-                f"└ Manage alliances, members, and registration\n\n"
+                f"└ 同盟、メンバー、登録情報を管理します\n\n"
                 f"{theme.giftIcon} **Gift Codes**\n"
-                f"└ Manage gift codes and rewards\n\n"
+                f"└ ギフトコードや報酬を管理します\n\n"
                 f"{theme.bellIcon} **Notifications**\n"
-                f"└ Event notification system for Bear, KE, and more\n\n"
+                f"└ クマ狩り、KEなどのイベント通知を設定します\n\n"
                 f"{theme.listIcon} **Attendance**\n"
-                f"└ Track and export event attendance\n\n"
+                f"└ イベントの出欠を記録・出力します\n\n"
                 f"{theme.chartIcon} **Bear Tracking**\n"
-                f"└ Track bear hunt damage and view statistics\n\n"
+                f"└ クマ狩りのダメージや統計を確認します\n\n"
                 f"{theme.ministerIcon} **Minister Scheduling**\n"
-                f"└ Manage state minister appointments\n\n"
+                f"└ 大臣の予約を管理します\n\n"
                 f"{theme.paletteIcon} **Themes**\n"
-                f"└ Customize bot icons and colors\n\n"
+                f"└ Botのアイコンや色をカスタマイズします\n\n"
                 f"{theme.lockIcon} **Permissions**\n"
-                f"└ Manage bot administrators (Global Admin only)\n\n"
+                f"└ Bot管理者の権限を管理します（全体管理者のみ）\n\n"
                 f"{theme.robotIcon} **Maintenance**\n"
-                f"└ Updates, backups, and support\n"
+                f"└ 更新、バックアップ、サポート\n"
                 f"{theme.lowerDivider}"
             ),
             color=theme.emColor1,
@@ -517,7 +517,7 @@ class MainMenuView(discord.ui.View):
         self.cog = cog
 
     @discord.ui.button(
-        label="Alliances",
+        label="同盟管理",
         emoji=theme.allianceIcon,
         style=discord.ButtonStyle.primary,
         custom_id="alliance_management",
@@ -527,7 +527,7 @@ class MainMenuView(discord.ui.View):
         await self.cog.show_alliance_management(interaction)
 
     @discord.ui.button(
-        label="Gift Codes",
+        label="ギフトコード",
         emoji=theme.giftIcon,
         style=discord.ButtonStyle.primary,
         custom_id="gift_codes",
@@ -548,7 +548,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Gift Codes menu: {e}")
 
     @discord.ui.button(
-        label="Notifications",
+        label="通知",
         emoji=theme.bellIcon,
         style=discord.ButtonStyle.primary,
         custom_id="notifications",
@@ -569,7 +569,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Notifications menu: {e}")
 
     @discord.ui.button(
-        label="Attendance",
+        label="出欠管理",
         emoji=theme.listIcon,
         style=discord.ButtonStyle.primary,
         custom_id="attendance_tracking",
@@ -590,7 +590,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Attendance menu: {e}")
 
     @discord.ui.button(
-        label="Bear Tracking",
+        label="クマ狩り記録",
         emoji=theme.chartIcon,
         style=discord.ButtonStyle.primary,
         custom_id="bear_tracking",
@@ -611,7 +611,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Bear Tracking menu: {e}")
 
     @discord.ui.button(
-        label="Minister Scheduling",
+        label="大臣予約",
         emoji=theme.ministerIcon,
         style=discord.ButtonStyle.primary,
         custom_id="minister_scheduling",
@@ -632,7 +632,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Minister menu: {e}")
 
     @discord.ui.button(
-        label="Themes",
+        label="テーマ設定",
         emoji=theme.paletteIcon,
         style=discord.ButtonStyle.primary,
         custom_id="themes",
@@ -653,7 +653,7 @@ class MainMenuView(discord.ui.View):
             print(f"Error loading Theme menu: {e}")
 
     @discord.ui.button(
-        label="Permissions",
+        label="権限管理",
         emoji=theme.lockIcon,
         style=discord.ButtonStyle.primary,
         custom_id="permissions_top",
@@ -663,7 +663,7 @@ class MainMenuView(discord.ui.View):
         await self.cog.show_permissions(interaction)
 
     @discord.ui.button(
-        label="Maintenance",
+        label="メンテナンス",
         emoji=theme.robotIcon,
         style=discord.ButtonStyle.primary,
         custom_id="maintenance",
