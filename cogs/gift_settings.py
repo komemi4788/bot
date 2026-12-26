@@ -304,7 +304,7 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
                         )
                 cog.conn.commit()
 
-                status_text = "enabled" if status == 1 else "disabled"
+                status_text = "有効" if status == 1 else "無効"
                 success_embed = discord.Embed(
                     title=f"{theme.verifiedIcon} 自動交換設定を更新しました",
                     description=(
@@ -375,7 +375,7 @@ async def setup_giftcode_auto(cog, interaction: discord.Interaction):
                         )
                     cog.conn.commit()
 
-                    status_text = "enabled" if status == 1 else "disabled"
+                    status_text = "有効" if status == 1 else "無効"
                     success_embed = discord.Embed(
                         title=f"{theme.verifiedIcon} 自動交換設定を更新しました",
                         description=(
