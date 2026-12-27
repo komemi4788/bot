@@ -1158,7 +1158,7 @@ if __name__ == "__main__":
     intents.message_content = True
 
     bot = CustomBot(command_prefix="/", intents=intents)
-    bot.no_dm = '--no-dm' in 
+    bot.no_dm = '--no-dm' in sys.argv
     import os
 
 bot_token = os.getenv("DISCORD_BOT_TOKEN")
