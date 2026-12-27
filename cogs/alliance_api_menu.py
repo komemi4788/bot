@@ -388,7 +388,7 @@ class AlliancePickView(_SyncView):
                 discord.SelectOption(label=name[:100], value=str(aid)) for aid, name in alliances])
             select.callback = self._on_select
             self.add_item(select)
-        self._add_button("Back", theme.backIcon, discord.ButtonStyle.secondary, 1, self._back)
+        self._add_button("戻る", theme.backIcon, discord.ButtonStyle.secondary, 1, self._back)
         return discord.Embed(title=f"{theme.allianceIcon} {self.title}",
                              description=self.prompt if alliances else self.empty, color=theme.emColor1)
 
@@ -462,16 +462,16 @@ class ChannelsView(_SyncView):
                 for aid, name in state["alliances"]])
             select.callback = self._on_select
             self.add_item(select)
-        self._add_button("Set Channel", theme.announceIcon, discord.ButtonStyle.primary, 1, self._on_set,
+        self._add_button("チャンネルを設定", theme.announceIcon, discord.ButtonStyle.primary, 1, self._on_set,
                          not picked)
-        self._add_button("Clear", theme.deniedIcon, discord.ButtonStyle.secondary, 1, self._on_clear,
+        self._add_button("解除", theme.deniedIcon, discord.ButtonStyle.secondary, 1, self._on_clear,
                          not picked_channel)
         keep_all = mode == sync.KEEP_ALL
-        self._add_button(f"Keep: {KEEP_LABELS[mode]}", theme.trashIcon,
+        self._add_button(f"保存方法: {KEEP_LABELS[mode]}", theme.trashIcon,
                          discord.ButtonStyle.secondary if keep_all else discord.ButtonStyle.success, 2, self._on_keep)
-        self._add_button("Delete After", theme.timeIcon, discord.ButtonStyle.primary, 2, self._on_delete_after,
+        self._add_button("削除までの時間", theme.timeIcon, discord.ButtonStyle.primary, 2, self._on_delete_after,
                          keep_all)
-        self._add_button("Back", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
+        self._add_button("戻る", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
 
         lines = ["Set a Sync Log channel per alliance. During a sync, the bot posts a progress message "
                  "there and updates it with the results.\n", f"{theme.upperDivider}"]
@@ -544,7 +544,7 @@ class FieldPickView(_SyncView):
             for field, label in FIELD_LABELS.items()])
         select.callback = self._on_select
         self.add_item(select)
-        self._add_button("Back", theme.backIcon, discord.ButtonStyle.secondary, 1, self._to_hub)
+        self._add_button("戻る", theme.backIcon, discord.ButtonStyle.secondary, 1, self._to_hub)
         lines = ["Map each value to its path in the API's response, with dots between the steps. "
                  "In `{\"player\": {\"nick_name\": \"Ann\"}}` the name is at `player.nick_name`. "
                  "Use a number to pick from a list, like `heroes.0.name`, or `key=value` to pick the entry that matches, "
@@ -600,8 +600,8 @@ class RosterView(_SyncView):
                 for aid, name in state["alliances"]])
             alliances.callback = self._on_alliance
             self.add_item(alliances)
-        self._add_button("Roster Paths", theme.editListIcon, discord.ButtonStyle.primary, 2, self._on_paths)
-        self._add_button("Back", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
+        self._add_button("メンバー一覧の設定", theme.editListIcon, discord.ButtonStyle.primary, 2, self._on_paths)
+        self._add_button("戻る", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
 
         missing = sync.missing_for_roster(profile)
         lines = [ROSTER_HELP, f"{theme.upperDivider}",
@@ -698,7 +698,7 @@ class TroopTiersView(_SyncView):
                 "└ Check the chosen alliances, or just one.",
                 f"\n{theme.infoIcon} New members get their troop tiers when they're added, without waiting for a troop check.",
             ]
-        self._add_button("Back", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
+        self._add_button("戻る", theme.backIcon, discord.ButtonStyle.secondary, 2, self._to_hub)
         self._result_line(lines)
         return discord.Embed(title=f"{theme.trainingIcon} Troop Tiers", description="\n".join(lines),
                              color=theme.emColor1)
@@ -717,8 +717,8 @@ class TroopTiersView(_SyncView):
         alliances.callback = self._on_alliances
         self.add_item(alliances)
         primary = discord.ButtonStyle.primary
-        self._add_button("Check Now", theme.retryIcon, primary, 2, self._on_check_now)
-        self._add_button("Check Alliance", theme.allianceIcon, primary, 2, self._on_check_alliance)
+        self._add_button("今すぐ確認", theme.retryIcon, primary, 2, self._on_check_now)
+        self._add_button("同盟を指定して確認", theme.allianceIcon, primary, 2, self._on_check_alliance)
 
     def _status_lines(self, state, usage, hours) -> list:
         lines = [
