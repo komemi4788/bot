@@ -1160,12 +1160,7 @@ if __name__ == "__main__":
     bot = CustomBot(command_prefix="/", intents=intents)
     bot.no_dm = '--no-dm' in 
 
-　　　token_file = "bot_token.txt"
-    if not os.path.exists(token_file):
-        import os
-        import os
-
-bot_token = os.getenv("DISCORD_BOT_TOKEN")
+　　 import os
 
 bot_token = os.getenv("DISCORD_BOT_TOKEN")
 
