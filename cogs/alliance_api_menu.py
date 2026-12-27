@@ -421,7 +421,7 @@ def _channel_text(channel_id) -> str:
     return f"<#{channel_id}>" if channel_id else "Not set"
 
 
-KEEP_LABELS = {sync.KEEP_ALL: "All", sync.KEEP_CHANGES: "Changes", sync.KEEP_NONE: "None"}
+KEEP_LABELS = {sync.KEEP_ALL: "すべて保存", sync.KEEP_CHANGES: "変更分のみ保存", sync.KEEP_NONE: "保存しない"}
 
 
 def _keep_text(mode, minutes) -> str:
@@ -1074,8 +1074,8 @@ class ScheduleConfirmView(ConfirmView):
         self.cog, self.user_id, self.kind, self.hours = cog, user_id, kind, hours
         self.parent_message = parent_message
         for label, emoji, style, callback in (
-                ("Save Anyway", theme.warnIcon, discord.ButtonStyle.danger, self._on_save),
-                ("Change It", theme.editListIcon, discord.ButtonStyle.secondary, self._on_change)):
+                ("このまま保存", theme.warnIcon, discord.ButtonStyle.danger, self._on_save),
+                ("変更する", theme.editListIcon, discord.ButtonStyle.secondary, self._on_change)):
             button = discord.ui.Button(label=label, emoji=emoji, style=style)
             button.callback = callback
             self.add_item(button)
