@@ -1163,7 +1163,12 @@ if __name__ == "__main__":
     token_file = "bot_token.txt"
     if not os.path.exists(token_file):
         import os
-        bot_token = os.getenv("DISCORD_TOKEN")
+        import os
+
+bot_token = os.getenv("DISCORD_BOT_TOKEN")
+
+if not bot_token:
+    raise RuntimeError("DISCORD_BOT_TOKEN が設定されていません")
         with open(token_file, "w") as f:
             f.write(bot_token)
     else:
