@@ -1158,14 +1158,12 @@ if __name__ == "__main__":
     intents.message_content = True
 
     bot = CustomBot(command_prefix="/", intents=intents)
-    bot.no_dm = '--no-dm' in sys.argv
-    import os
+        import os
 
-bot_token = os.getenv("DISCORD_BOT_TOKEN")
+    bot_token = os.getenv("DISCORD_TOKEN")
 
-if not bot_token:
-    raise RuntimeError("DISCORD_BOT_TOKEN が設定されていません")
-        with open(token_file, "w") as f:
+    if not bot_token:
+        raise RuntimeError("DISCORD_TOKEN が設定されていません")
             f.write(bot_token)
     else:
         with open(token_file, "r") as f:
