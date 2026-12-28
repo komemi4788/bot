@@ -1157,7 +1157,7 @@ if __name__ == "__main__":
     intents = discord.Intents.default()
     intents.message_content = True
 
-        bot = CustomBot(command_prefix="/", intents=intents)
+    bot = CustomBot(command_prefix="/", intents=intents)
     bot.no_dm = '--no-dm' in sys.argv
 
     bot_token = os.getenv("DISCORD_TOKEN")
