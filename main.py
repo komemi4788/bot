@@ -1157,17 +1157,13 @@ if __name__ == "__main__":
     intents = discord.Intents.default()
     intents.message_content = True
 
-    bot = CustomBot(command_prefix="/", intents=intents)
-        import os
+        bot = CustomBot(command_prefix="/", intents=intents)
+    bot.no_dm = '--no-dm' in sys.argv
 
     bot_token = os.getenv("DISCORD_TOKEN")
 
     if not bot_token:
         raise RuntimeError("DISCORD_TOKEN が設定されていません")
-            f.write(bot_token)
-    else:
-        with open(token_file, "r") as f:
-            bot_token = f.read().strip()
 
     if not os.path.exists("db"):
         os.makedirs("db")
